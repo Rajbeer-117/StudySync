@@ -280,3 +280,41 @@ class StaticAssetTests(TestCase):
         js = open(finders.find('core/js/main.js'), encoding='utf-8').read()
         self.assertNotIn('console.log', js)
         self.assertNotIn('debugger', js)
+
+
+class FooterTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.user = User.objects.create_user('f@example.test', 'f@example.test', 'GoodPassword123!', first_name='Fay')
+        Student.objects.create(user=cls.user)
+
+    def test_every_page_has_one_footer_landmark(self):
+        for name in PUBLIC_PAGES:
+            if name == 'offline':
+                continue
+            html = self.client.get(reverse(name)).content.decode()
+            self.assertEqual(html.count('<footer'), 1, name)
+            self.assertIn('role="contentinfo"', html)
+
+    def test_guest_footer_offers_sign_in_and_password_reset(self):
+        html = self.client.get(reverse('home')).content.decode()
+        footer = html[html.index('<footer'):html.index('</footer>')]
+        self.assertIn(reverse('login'), footer)
+        self.assertIn(reverse('password_reset'), footer)
+        self.assertNotIn(reverse('my_bookings'), footer)
+
+    def test_signed_in_footer_links_to_bookings(self):
+        self.client.force_login(self.user)
+        html = self.client.get(reverse('dashboard')).content.decode()
+        footer = html[html.index('<footer'):html.index('</footer>')]
+        self.assertIn(reverse('my_bookings'), footer)
+        self.assertNotIn(reverse('register'), footer)
+
+    def test_external_footer_links_are_safe_and_footer_is_styled(self):
+        html = self.client.get(reverse('home')).content.decode()
+        footer = html[html.index('<footer'):html.index('</footer>')]
+        for tag in re.findall(r'<a [^>]*target="_blank"[^>]*>', footer):
+            self.assertIn('noopener', tag)
+        css = open(finders.find('core/css/style.css'), encoding='utf-8').read()
+        self.assertIn('.site-footer', css)
+        self.assertIn('Group 11', footer)

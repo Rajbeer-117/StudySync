@@ -370,11 +370,12 @@ class V2FeatureTests(TestCase):
         self.assertEqual(self.client.get(reverse('healthz')).status_code, 200)
         self.assertEqual(self.client.get(reverse('robots_txt')).status_code, 200)
 
-    def test_security_headers_and_no_footer(self):
+    def test_security_headers_and_footer(self):
         resp = self.client.get(reverse('home'))
         self.assertIn('Content-Security-Policy', resp)
-        self.assertNotContains(resp, 'Group 1')
-        self.assertNotContains(resp, '<footer')
+        self.assertContains(resp, '<footer')
+        self.assertContains(resp, 'Group 11')
+        self.assertNotRegex(resp.content.decode(), r'Group 1(?!1)')
 
     def test_login_throttle(self):
         for _ in range(5):

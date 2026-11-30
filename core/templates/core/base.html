@@ -89,6 +89,40 @@
 
 <main id="main-content">{% block content %}{% endblock %}</main>
 
+<footer class="site-footer" role="contentinfo">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="{% url 'home' %}" aria-label="StudySync home"><span class="brand-mark">{% include 'core/_icon.html' with name='book' %}</span><span class="brand-name">Study<b>Sync</b></span></a>
+      <p>Book professors' office hours and Leddy Library study rooms in one place.</p>
+    </div>
+    <nav class="footer-col" aria-label="Footer navigation">
+      <h2>Explore</h2>
+      <a href="{% url 'catalog' %}">Find a tutor or room</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'my_bookings' %}">My bookings</a>
+        <a href="{% url 'favorites' %}">Saved</a>
+      {% else %}
+        <a href="{% url 'login' %}">Log in</a>
+        <a href="{% url 'register' %}">Create an account</a>
+        <a href="{% url 'password_reset' %}">Forgot password</a>
+      {% endif %}
+    </nav>
+    <div class="footer-col">
+      <h2>Campus links</h2>
+      <a href="https://leddy.uwindsor.ca/spaces-bookings/study-rooms" target="_blank" rel="noopener noreferrer">Leddy study rooms</a>
+      <a href="https://www.uwindsor.ca/science/computerscience/" target="_blank" rel="noopener noreferrer">School of Computer Science</a>
+      <a href="https://github.com/Rajbeer-117/StudySync" target="_blank" rel="noopener noreferrer">Source code</a>
+    </div>
+    <div class="footer-col">
+      <h2>About</h2>
+      <p>COMP 8347 final project, Group 11, University of Windsor.</p>
+      <p>Faculty details come from public university pages; this is a student project and is not affiliated with the University.</p>
+    </div>
+  </div>
+  <div class="container footer-base"><small>&copy; {% now "Y" %} StudySync &middot; Group 11</small><small>Built with Django</small></div>
+</footer>
+
 <div class="palette" id="palette" hidden role="dialog" aria-modal="true" aria-label="Quick search">
   <div class="palette-backdrop" data-palette-close></div>
   <div class="palette-box glass">
