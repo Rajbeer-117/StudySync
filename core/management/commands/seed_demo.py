@@ -168,7 +168,7 @@ class Command(BaseCommand):
                 AvailabilitySlot.objects.get_or_create(tutor=tutor, room=None, date=day, start_time=time(h, 0), end_time=time(h + 1, 0))
 
     def _remove_old_people_and_rooms(self):
-        """Earlier seeds used invented tutors, Group 11 members, '(Demo)' profiles and made-up rooms; remove them."""
+        """Earlier seeds used invented tutors, group members, '(Demo)' profiles and made-up rooms; remove them."""
         for tutor in Tutor.objects.exclude(display_name__in=FACULTY_NAMES):
             _purge_tutor(tutor)
         User.objects.filter(username='alex@example.test').delete()

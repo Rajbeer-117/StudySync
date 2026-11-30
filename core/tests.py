@@ -374,8 +374,8 @@ class V2FeatureTests(TestCase):
         resp = self.client.get(reverse('home'))
         self.assertIn('Content-Security-Policy', resp)
         self.assertContains(resp, '<footer')
-        self.assertContains(resp, 'Group 11')
-        self.assertNotRegex(resp.content.decode(), r'Group 1(?!1)')
+        self.assertContains(resp, 'Group 1')
+        self.assertNotContains(resp, 'Group 11')
 
     def test_login_throttle(self):
         for _ in range(5):

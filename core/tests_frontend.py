@@ -317,4 +317,4 @@ class FooterTests(TestCase):
             self.assertIn('noopener', tag)
         css = open(finders.find('core/css/style.css'), encoding='utf-8').read()
         self.assertIn('.site-footer', css)
-        self.assertIn('Group 11', footer)
+        self.assertIn('Group 1', footer)
