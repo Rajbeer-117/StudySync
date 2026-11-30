@@ -318,3 +318,39 @@ class FooterTests(TestCase):
         css = open(finders.find('core/css/style.css'), encoding='utf-8').read()
         self.assertIn('.site-footer', css)
         self.assertIn('Group 1', footer)
+
+
+class BootstrapIntegrationTests(TestCase):
+    """Bootstrap 5.3 (grid + utilities) is served locally so the strict CSP still applies."""
+
+    def test_base_loads_local_bootstrap_before_site_css(self):
+        html = self.client.get(reverse('home')).content.decode()
+        grid = html.index('vendor/bootstrap/bootstrap-grid.min.css')
+        utils = html.index('vendor/bootstrap/bootstrap-utilities.min.css')
+        site = html.index('core/css/style.css')
+        self.assertLess(grid, site)
+        self.assertLess(utils, site)
+        self.assertNotIn('cdn.jsdelivr', html)
+
+    def test_bootstrap_files_exist_and_are_not_empty(self):
+        from django.contrib.staticfiles import finders
+        for name in ('bootstrap-grid.min.css', 'bootstrap-utilities.min.css'):
+            path = finders.find(f'core/vendor/bootstrap/{name}')
+            self.assertIsNotNone(path, name)
+            with open(path, encoding='utf-8') as fh:
+                css = fh.read()
+            self.assertIn('Bootstrap', css[:200])
+            self.assertEqual(css.count('{'), css.count('}'), name)
+            self.assertNotIn('sourceMappingURL', css)
+
+    def test_footer_uses_bootstrap_grid_classes(self):
+        html = self.client.get(reverse('home')).content.decode()
+        footer = html[html.index('<footer'):html.index('</footer>')]
+        for cls in ('row', 'col-lg-3', 'col-md-6', 'd-flex'):
+            self.assertIn(cls, footer)
+
+    def test_csp_allows_only_same_origin_styles(self):
+        response = self.client.get(reverse('home'))
+        policy = response.headers.get('Content-Security-Policy', '')
+        self.assertIn("style-src 'self'", policy)
+        self.assertNotIn('cdn.', policy)

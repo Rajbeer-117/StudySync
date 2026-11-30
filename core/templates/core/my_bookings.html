@@ -2,7 +2,7 @@
 {% block title %}My bookings{% endblock %}
 {% block content %}
 <div class="container page">
-  <header class="page-head row reveal"><div><span class="kicker">Your schedule</span><h1>My bookings</h1><p>Everything you've planned, in one place.</p></div><a class="btn btn-primary" href="{% url 'catalog' %}">{% include 'core/_icon.html' with name='plus' %} Book another</a></header>
+  <header class="page-head head-flex reveal"><div><span class="kicker">Your schedule</span><h1>My bookings</h1><p>Everything you've planned, in one place.</p></div><a class="btn btn-primary" href="{% url 'catalog' %}">{% include 'core/_icon.html' with name='plus' %} Book another</a></header>
   <div class="segmented tabs reveal" role="tablist"><button type="button" class="is-on" data-tab="upcoming" role="tab">Upcoming <b>{{ upcoming|length }}</b></button><button type="button" data-tab="history" role="tab">History <b>{{ history|length }}</b></button></div>
 
   <section class="list-panel glass" data-tab-panel="upcoming">

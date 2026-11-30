@@ -2,7 +2,7 @@
 {% block title %}Dashboard{% endblock %}
 {% block content %}
 <div class="container page">
-  <header class="page-head row reveal"><div><span class="kicker">{% if student %}Your study space{% elif tutor %}Tutor studio{% else %}Admin{% endif %}</span><h1>Welcome back, {{ user.first_name|default:'there' }}.</h1><p>{% if student %}Make room for your next productive session.{% elif tutor %}Requests, sessions and how your week looks.{% else %}Manage the platform from the admin site.{% endif %}</p></div>
+  <header class="page-head head-flex reveal"><div><span class="kicker">{% if student %}Your study space{% elif tutor %}Tutor studio{% else %}Admin{% endif %}</span><h1>Welcome back, {{ user.first_name|default:'there' }}.</h1><p>{% if student %}Make room for your next productive session.{% elif tutor %}Requests, sessions and how your week looks.{% else %}Manage the platform from the admin site.{% endif %}</p></div>
     {% if student %}<a class="btn btn-primary" href="{% url 'catalog' %}">{% include 'core/_icon.html' with name='plus' %} New booking</a>{% elif tutor %}<a class="btn btn-primary" href="{% url 'manage_slots' %}">{% include 'core/_icon.html' with name='plus' %} Add availability</a>{% endif %}</header>
 
 {% if student %}

@@ -37,7 +37,7 @@
 
 {% if open_now %}
 <section class="section container">
-  <div class="section-head row reveal"><div><span class="kicker">Next available</span><h2>Open soon</h2></div><a class="btn btn-glass btn-sm" href="{% url 'catalog' %}?when=today">All open today {% include 'core/_icon.html' with name='arrow-right' %}</a></div>
+  <div class="section-head head-flex reveal"><div><span class="kicker">Next available</span><h2>Open soon</h2></div><a class="btn btn-glass btn-sm" href="{% url 'catalog' %}?when=today">All open today {% include 'core/_icon.html' with name='arrow-right' %}</a></div>
   <div class="open-grid">
     {% for slot in open_now %}
     <a class="open-slot glass reveal" href="{% url 'start_booking' slot.pk %}">
@@ -51,7 +51,7 @@
 {% endif %}
 
 <section class="section container">
-  <div class="section-head row reveal"><div><span class="kicker">Top rated</span><h2>Tutors students love</h2></div><a class="btn btn-glass btn-sm" href="{% url 'catalog' %}?kind=tutor&sort=rating">View all {% include 'core/_icon.html' with name='arrow-right' %}</a></div>
+  <div class="section-head head-flex reveal"><div><span class="kicker">Top rated</span><h2>Tutors students love</h2></div><a class="btn btn-glass btn-sm" href="{% url 'catalog' %}?kind=tutor&sort=rating">View all {% include 'core/_icon.html' with name='arrow-right' %}</a></div>
   <div class="card-grid">
     {% for tutor in featured_tutors %}{% include 'core/_tutor_card.html' with tutor=tutor %}
     {% empty %}<p class="empty-inline">No tutors yet. Run <code>python manage.py seed_demo</code> to add sample data.</p>{% endfor %}
@@ -60,7 +60,7 @@
 
 {% if featured_rooms %}
 <section class="section container">
-  <div class="section-head row reveal"><div><span class="kicker">Study spaces</span><h2>Reserve a room</h2></div><a class="btn btn-glass btn-sm" href="{% url 'catalog' %}?kind=room">All rooms {% include 'core/_icon.html' with name='arrow-right' %}</a></div>
+  <div class="section-head head-flex reveal"><div><span class="kicker">Study spaces</span><h2>Reserve a room</h2></div><a class="btn btn-glass btn-sm" href="{% url 'catalog' %}?kind=room">All rooms {% include 'core/_icon.html' with name='arrow-right' %}</a></div>
   <div class="card-grid">{% for room in featured_rooms %}{% include 'core/_room_card.html' with room=room %}{% endfor %}</div>
 </section>
 {% endif %}

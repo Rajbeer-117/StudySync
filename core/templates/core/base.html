@@ -19,6 +19,8 @@
   <meta name="msapplication-TileColor" content="#030407">
   <meta name="format-detection" content="telephone=no">
   <script src="{% static 'core/js/theme-init.js' %}"></script>
+  <link rel="stylesheet" href="{% static 'core/vendor/bootstrap/bootstrap-grid.min.css' %}">
+  <link rel="stylesheet" href="{% static 'core/vendor/bootstrap/bootstrap-utilities.min.css' %}">
   <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
   <script defer src="{% static 'core/js/main.js' %}"></script>
 </head>
@@ -90,12 +92,13 @@
 <main id="main-content">{% block content %}{% endblock %}</main>
 
 <footer class="site-footer" role="contentinfo">
-  <div class="container footer-grid">
-    <div class="footer-brand">
+  <div class="container">
+   <div class="row g-0 gy-4 footer-grid">
+    <div class="col-12 col-md-6 col-lg-3 pe-lg-4 footer-brand">
       <a class="brand" href="{% url 'home' %}" aria-label="StudySync home"><span class="brand-mark">{% include 'core/_icon.html' with name='book' %}</span><span class="brand-name">Study<b>Sync</b></span></a>
       <p>Book professors' office hours and Leddy Library study rooms in one place.</p>
     </div>
-    <nav class="footer-col" aria-label="Footer navigation">
+    <nav class="col-6 col-md-3 col-lg-3 pe-lg-4 footer-col" aria-label="Footer navigation">
       <h2>Explore</h2>
       <a href="{% url 'catalog' %}">Find a tutor or room</a>
       {% if user.is_authenticated %}
@@ -108,19 +111,20 @@
         <a href="{% url 'password_reset' %}">Forgot password</a>
       {% endif %}
     </nav>
-    <div class="footer-col">
+    <div class="col-6 col-md-3 col-lg-2 pe-lg-4 footer-col">
       <h2>Campus links</h2>
       <a href="https://leddy.uwindsor.ca/spaces-bookings/study-rooms" target="_blank" rel="noopener noreferrer">Leddy study rooms</a>
       <a href="https://www.uwindsor.ca/science/computerscience/" target="_blank" rel="noopener noreferrer">School of Computer Science</a>
       <a href="https://github.com/Rajbeer-117/StudySync" target="_blank" rel="noopener noreferrer">Source code</a>
     </div>
-    <div class="footer-col">
+    <div class="col-12 col-md-6 col-lg-4 footer-col">
       <h2>About</h2>
       <p>COMP 8347 final project, Group 1, University of Windsor.</p>
       <p>Faculty details come from public university pages; this is a student project and is not affiliated with the University.</p>
     </div>
+   </div>
   </div>
-  <div class="container footer-base"><small>&copy; {% now "Y" %} StudySync &middot; Group 1</small><small>Built with Django</small></div>
+  <div class="container footer-base d-flex flex-wrap justify-content-between"><small>&copy; {% now "Y" %} StudySync &middot; Group 1</small><small>Built with Django</small></div>
 </footer>
 
 <div class="palette" id="palette" hidden role="dialog" aria-modal="true" aria-label="Quick search">

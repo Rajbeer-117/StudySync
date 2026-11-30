@@ -2,7 +2,7 @@
 {% block title %}Notifications{% endblock %}
 {% block content %}
 <div class="container page narrow">
-  <header class="page-head row reveal"><div><span class="kicker">Inbox</span><h1>Notifications</h1><p>Bookings, requests, messages and reviews.</p></div>
+  <header class="page-head head-flex reveal"><div><span class="kicker">Inbox</span><h1>Notifications</h1><p>Bookings, requests, messages and reviews.</p></div>
     {% if unread_count %}<form method="post" action="{% url 'notifications_read_all' %}">{% csrf_token %}<button class="btn btn-glass btn-sm" type="submit">{% include 'core/_icon.html' with name='check' %} Mark all read</button></form>{% endif %}</header>
   <section class="list-panel glass reveal">
     {% for n in page %}
