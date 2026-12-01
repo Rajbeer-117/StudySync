@@ -1,5 +1,5 @@
 # StudySync
-
+http://127.0.0.1:8000/admin/
 Book tutors and study rooms in seconds. Students search real-time availability, book instantly or request approval, message their tutor, reschedule, and get reminders. Tutors publish availability, approve requests and track their week.
 
 ## Features
